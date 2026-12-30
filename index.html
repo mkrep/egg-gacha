@@ -3444,7 +3444,6 @@ function actionBarHtml() {
 function footerHtml() {
   let h = `<div class="footer-area">
     <div class="footer-tools">
-      <button type="button" class="btn-ghost" onclick="App.downloadHtml()">${icon("download", 16)} 単体HTMLをダウンロード</button>
       <button type="button" class="btn-ghost" onclick="App.exportSave()">${icon("download", 16)} セーブを書き出す</button>
       <button type="button" class="btn-ghost" onclick="App.importSavePick()">${icon("upload", 16)} セーブを読み込む</button>
       <input type="file" id="save-file-input" accept="application/json,.json" style="display:none" onchange="App.importSaveFile(this)" />
@@ -4651,21 +4650,6 @@ const App = {
     licenseNoticePending = false; eventFanfareDay = null;
     ui.notice = "";
     render();
-  },
-  downloadHtml() {
-    const clone = document.cloneNode(true);
-    const appEl = clone.querySelector("#app");
-    if (appEl) appEl.innerHTML = "";
-    const html = "<!doctype html>\n" + clone.documentElement.outerHTML;
-    const blob = new Blob([html], { type: "text/html" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "tamago-gacha.html";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 4000);
   },
   exportSave() {
     const payload = JSON.stringify({ app: "tamago-gacha", version: 1, save: S, newMorphIds: Array.from(newMorphIds), newParentIds: Array.from(newParentIds) }, null, 2);
